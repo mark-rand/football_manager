@@ -3,6 +3,17 @@ Copy of Kevin Tomm's football manager from 1982
 
 You can see the original code in [footmang.txt](footmang.txt)
 
+
+## Python rewrite
+
+Play with `python3 -m footballmanager` (Python 3.9+; `--fast` skips animation delays, `--plain` disables colour, `--save PATH` sets the save file).
+Run the tests with `python3 -m pytest tests`.
+
+* `footballmanager/engine/` - the game rules and state. It never prints or reads input, so any frontend can drive it. `Game` holds the state; `simulate_match` returns a list of `Chance` events (side, scored, lane) describing the match highlights.
+* `footballmanager/frontend/` - the text UI. Everything is drawn on a 32 x 24 `Screen` (as on the Spectrum), `Terminal` renders it, `pitch.py` animates the highlights in text. To add graphics later, write another renderer that reads `Screen.cells` or consumes the engine's `Chance` events directly.
+
+Intentional differences from the original: the season ends when the league and cup are both finished (the original could replay the 16th team), promotion/relegation indices are corrected to swap with the adjacent division's last/first three slots, team selection toggles a player on/off, and goals use a fixed 50% chance per attack instead of the Spectrum ball animation.
+
 ## Cheats
 An easy cheat - break into the code and type:
 `6030 LET y(i)=20`

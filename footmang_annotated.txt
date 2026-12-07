@@ -229,6 +229,7 @@
  2299 RETURN 
 
  
+ # Sales
  2400 GO SUB 1050
  2435 GO SUB 2540
  2440 FOR n=1 TO 24
@@ -274,6 +275,7 @@
  2555 RETURN 
 
  
+ # Loans
  2800 CLS 
  2802 GO SUB 1000
  2804 PRINT '"Type loan amount required (`)"
@@ -287,6 +289,7 @@
  2840 RETURN 
 
  
+ # Pay off loan
  2900 CLS : GO SUB 1000
  2905 PRINT '"Type amount you want to pay off your loan (`)"
  2910 GO SUB 1170
@@ -365,6 +368,7 @@
  4242 RETURN 
 
  
+ # End of week
  4245 GO SUB 1030
  4250 GO SUB 6000
  4280 GO SUB 5000
@@ -574,6 +578,7 @@
  7850 RETURN 
 
  
+ # More end of week?
  8000 CLS 
  8020 LET w=0
  8022 FOR i=1 TO 24
@@ -592,6 +597,7 @@
  8099 RETURN 
 
  
+ # End of season
  8100 IF ml<15 OR fa=0 THEN GO TO 8499
  8120 CLS 
  8130 PRINT "****End of Season****"
@@ -636,6 +642,7 @@
  8699 RETURN 
 
  
+ # Transfers
  8700 IF ml=0 THEN GO TO 8780
  8702 LET r1=FN r(24)
  8704 IF p(r1)>0 THEN GO TO 8700
